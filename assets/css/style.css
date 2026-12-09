@@ -1,0 +1,2280 @@
+/* Reserved site (Home, Collection, Store Locator). Palette taken from the store-locator section (black,
+   charcoal, white, red); thread colors from the wordmark. */
+:root {
+  --black: #0B0B0C;     /* page background */
+  --surface: #141416;   /* panels, cards */
+  --surface-2: #1A1A1C; /* inputs, map controls */
+  --surface-3: #222226; /* hover rows */
+  --line: #2A2A2E;      /* borders */
+  --line-2: #3A3A3E;    /* input borders */
+  --white: #FFFFFF;
+  --muted: #A8A8AE;     /* secondary text */
+  --placeholder: #8A8A90;
+  --red: #E53935;
+  --red-2: #F04A45;     /* red hover */
+  --red-dark: #7F1414;  /* red button edge */
+  --gold: #E7B15E;      /* accent: header buttons, footer Instagram link, distances, logo glow */
+
+  --t-green: #1F7A4D;
+  --t-red: #B3203A;
+  --t-gold: #D99A1E;
+  --t-blue: #1E5FD9;
+  --t-orange: #E8641B;
+  --t-purple: #6B3A9A;
+
+  --radius: 14px;
+  --stitch: 2px dashed rgba(255, 255, 255, .28);
+  --wide: "wdth" 125;
+  /* Soft gold glow under every box; the stronger one is for hover */
+  --gold-glow: 0 6px 22px rgba(231, 177, 94, .1);
+  --gold-glow-strong: 0 10px 32px rgba(231, 177, 94, .32);
+
+  /* Theme colors. --black and --white above stay true black and white (text on
+     red and gold buttons, icons on colored tags); these switch in light mode. */
+  --bg: var(--black);          /* page background */
+  --text: var(--white);        /* main text */
+  --text-soft: #D6D6DA;        /* long reading text */
+  --gold-text: var(--gold);    /* gold words and icons */
+  --err: #FF8A80;              /* form errors */
+  --head-bg: rgba(11, 11, 12, .96);  /* header and Collection chips, slightly see-through */
+  --gate-bg: rgba(11, 11, 12, .94);  /* behind the age gate */
+  --scroll-thumb: #4A4A50;
+  --map-line: #333;            /* line between the map's + and - */
+  --stitch-panel: var(--stitch);     /* stitch on plain panels (colored art keeps --stitch) */
+  --menu-shadow: 0 16px 32px rgba(0, 0, 0, .55);
+  --card-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  --sheet-shadow: 0 24px 70px rgba(0, 0, 0, .7);
+  --sheet-dim: rgba(0, 0, 0, .72);
+}
+
+/* Light mode: warm cream, the default. The small script at the top of each
+   page's <head> turns it on before the page draws, unless the visitor chose
+   dark in this tab (sessionStorage "reservedTheme" = "dark"). Red
+   buttons, colored product art, the thread stripe, logos and photos don't change. */
+:root[data-theme="light"] {
+  --bg: #F5EEDF;
+  --surface: #EDE3CF;
+  --surface-2: #E6DAC2;
+  --surface-3: #DFD1B5;
+  --line: #D6C6A6;
+  --line-2: #C2B08C;
+  --text: #15120D;
+  --text-soft: #2F2A22;
+  --muted: #5E5546;
+  --placeholder: #7A705F;
+  --gold-text: #8A5A0E;
+  --err: #B3261E;
+  --head-bg: rgba(245, 238, 223, .96);
+  --gate-bg: rgba(245, 238, 223, .94);
+  --scroll-thumb: #C2B08C;
+  --map-line: var(--line);
+  --stitch-panel: 2px dashed rgba(21, 18, 13, .22);
+  /* Pale gold vanishes on cream, so the glows use a deeper, stronger gold */
+  --gold-glow: 0 6px 22px rgba(190, 125, 25, .18);
+  --gold-glow-strong: 0 10px 32px rgba(190, 120, 15, .55);
+  --menu-shadow: 0 16px 32px rgba(60, 45, 20, .16);
+  --card-shadow: 0 20px 60px rgba(60, 45, 20, .18);
+  --sheet-shadow: 0 24px 70px rgba(60, 45, 20, .22);
+  --sheet-dim: rgba(40, 32, 20, .45);
+}
+/* A soft color fade while switching (site.js adds the class for a moment) */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease !important;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+/* Entry gate open: the page behind can't move. overflow:hidden on body alone
+   doesn't stop touch scrolling on phones (iOS Safari scrolls the page anyway),
+   and that scroll also slid the browser's address bar in and out, resizing
+   the gate under the card. Pinning the body stops both. */
+html:has(body.locked) { overflow: hidden; overscroll-behavior: none; }
+body.locked { position: fixed; inset: 0; overflow: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+h1, h2 {
+  font-variation-settings: var(--wide);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  margin: 0;
+}
+h1 { font-size: clamp(2.3rem, 7vw, 4.6rem); }
+h2 { font-size: clamp(1.7rem, 4.4vw, 2.8rem); }
+
+/* Six-color thread stripe, one stitch per wordmark letter color */
+.thread {
+  height: 7px;
+  background: linear-gradient(90deg,
+    var(--t-green) 0 16.66%, var(--t-red) 0 33.33%, var(--t-gold) 0 50%,
+    var(--t-blue) 0 66.66%, var(--t-orange) 0 83.33%, var(--t-purple) 0);
+}
+
+/* Embroidered patch: solid edge + dashed stitch line just inside it */
+.stitched {
+  position: relative;
+  border-radius: var(--radius);
+}
+.stitched::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: var(--stitch-panel);
+  border-radius: calc(var(--radius) - 5px);
+  pointer-events: none;
+  z-index: 500;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .75rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 800;
+  font-variation-settings: "wdth" 110;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .15s ease;
+  /* No gray tap box on phones (it shows as a rectangle over the round button) */
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 20px; height: 20px; }
+.btn-sm { min-height: 40px; padding: .5rem 1.1rem; font-size: .95rem; }
+/* Red button: bright red at the top fading to deep red at the bottom, a thin
+   shine along the top edge and a soft red glow under it */
+.btn-red {
+  color: var(--white);
+  border-color: rgba(127, 20, 20, .55);
+  background: var(--red);
+  background: linear-gradient(180deg, #F25652 0%, var(--red) 48%, #B71C1C 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    inset 0 -3px 8px rgba(90, 0, 0, .3),
+    0 6px 18px rgba(229, 57, 53, .3);
+}
+.btn-red:hover { background: linear-gradient(180deg, #F86C68 0%, var(--red-2) 48%, #C62828 100%); }
+.btn-red:active {
+  box-shadow:
+    inset 0 2px 8px rgba(90, 0, 0, .45),
+    0 3px 10px rgba(229, 57, 53, .22);
+}
+.btn-outline { border-color: var(--gold); color: var(--gold-text); background: transparent; }
+.btn-outline:hover { background: var(--gold); color: var(--black); }
+.btn-ghost { color: var(--text); border-color: var(--line-2); background: transparent; }
+.btn-ghost:hover { border-color: var(--text); }
+.btn[disabled] { opacity: .65; cursor: progress; }
+
+/* Jump links and list taps land below the sticky header, not under it */
+#stores, #map, #subscribe { scroll-margin-top: 84px; }
+
+/* ---------- Header ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .6rem max(16px, calc((100% - 1160px) / 2));
+  background: var(--head-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { flex: none; } /* the logo never gets squeezed by the links */
+.brand img { width: clamp(130px, 22vw, 180px); height: auto; }
+/* Page links: inline on wider screens, a drop-down menu on phones */
+.nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+.nav a, .nav-sub-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem .95rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 800;
+  font-variation-settings: "wdth" 110;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a:hover, .nav-sub-btn:hover { color: var(--text); }
+.nav a[aria-current="page"], .nav-sub-btn.nav-current { color: var(--text); background: var(--surface-3); }
+/* Wider screens: five links evenly spaced, with clear room before the round
+   light/dark and Instagram buttons */
+@media (min-width: 641px) {
+  .nav { gap: .15rem; margin-right: .6rem; }
+  .nav a, .nav-sub-btn { padding: .5rem .8rem; }
+}
+/* Tablets and small laptop windows: the links get more compact so the logo,
+   five links and two round buttons fit on one row */
+@media (min-width: 641px) and (max-width: 1040px) {
+  .nav { gap: 0; margin-right: .25rem; }
+  .nav a, .nav-sub-btn { padding: .5rem .55rem; font-size: .95rem; }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  .top { gap: .5rem; }
+  .brand img { width: clamp(104px, 17vw, 150px); }
+  .nav a, .nav-sub-btn { padding: .45rem .34rem; font-size: .88rem; font-variation-settings: "wdth" 84; }
+  .nav-sub-btn { gap: .15rem; }
+  .nav-chev { width: 13px; height: 13px; }
+}
+/* Narrowest tablet widths: a touch tighter still so the six links fit */
+@media (min-width: 641px) and (max-width: 700px) {
+  .top { gap: .3rem; }
+  .nav a, .nav-sub-btn { padding-inline: .28rem; }
+}
+/* Instagram and light/dark: round icon buttons, gold outline */
+.ig-btn, .theme-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  color: var(--gold-text);
+  transition: background-color .15s ease, color .15s ease;
+}
+.ig-btn:hover, .theme-btn:hover { background: var(--gold); color: var(--black); }
+.ig-btn svg, .theme-btn svg { width: 20px; height: 20px; }
+.theme-btn {
+  margin-right: -.4rem; /* sits a little closer to the Instagram button */
+  padding: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Sun = switch to light, moon = switch to dark */
+.i-moon, :root[data-theme="light"] .i-sun { display: none; }
+:root[data-theme="light"] .i-moon { display: block; }
+/* Light/dark row in the phone menu (the header button takes over on wider screens) */
+.nav .nav-theme { display: none; }
+/* Menu button (phones only): three lines that turn into an X when open */
+.menu-btn { display: none; }
+
+/* Learn: a button in the links that opens two sub-links (site.js toggles
+   aria-expanded). A drop-down panel on wider screens; on phones the links
+   open indented under it in the menu. */
+.nav-group { position: relative; }
+.nav-sub-btn {
+  gap: .3rem;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-chev { width: 16px; height: 16px; transition: transform .15s ease; }
+.nav-sub-btn[aria-expanded="true"] .nav-chev { transform: rotate(180deg); }
+.nav-sub {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1001;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 250px;
+  padding: .4rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--menu-shadow);
+}
+.nav-sub-btn[aria-expanded="true"] + .nav-sub { display: flex; }
+.nav .nav-sub a { justify-content: flex-start; border-radius: 10px; color: var(--text); }
+.nav .nav-sub a:hover { background: var(--surface-2); }
+.nav .nav-sub a[aria-current="page"] { background: var(--surface-3); }
+/* Red dash in front of each sub-option (desktop drop-down and phone menu) */
+.nav .nav-sub a::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 2.5px;
+  margin-right: .6rem;
+  border-radius: 2px;
+  background: var(--red);
+}
+@media (prefers-reduced-motion: reduce) { .nav-chev { transition: none; } }
+
+/* ---------- Phone header: logo left, menu button right ---------- */
+@media (max-width: 640px) {
+  /* Logo on the left, then Instagram and the menu button together on the right */
+  .top { gap: .6rem; }
+  .brand { margin-right: auto; }
+  .ig-btn { order: 1; }
+  .menu-btn {
+    order: 2;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    margin-right: -6px; /* line the icon up with the page edge */
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .menu-btn span,
+  .menu-btn span::before,
+  .menu-btn span::after {
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .2s ease, background-color .2s ease;
+  }
+  .menu-btn span { position: relative; }
+  .menu-btn span::before,
+  .menu-btn span::after { content: ""; position: absolute; left: 0; }
+  .menu-btn span::before { top: -7px; }
+  .menu-btn span::after { top: 7px; }
+  .menu-btn[aria-expanded="true"] span { background: transparent; }
+  .menu-btn[aria-expanded="true"] span::before { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span::after { transform: translateY(-7px) rotate(-45deg); }
+
+  /* The page links drop down under the header, full width */
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: .5rem 16px 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--menu-shadow);
+  }
+  .top.menu-open .nav { display: flex; animation: menu-down .18s ease-out; }
+  .nav a, .nav-sub-btn {
+    min-height: 52px;
+    padding: .5rem .9rem;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.15rem;
+  }
+  .nav a[aria-current="page"] { background: none; box-shadow: inset 3px 0 0 var(--red); }
+  .nav a:last-of-type { border-bottom: 0; } /* no divider under the last link */
+  /* Learn: a full-width row; its two links open indented under it */
+  .nav-sub-btn { width: 100%; justify-content: space-between; }
+  .nav-sub-btn.nav-current { background: none; }
+  .nav-sub {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 1rem;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    gap: 0;
+  }
+  .nav .nav-sub a, .nav .nav-sub a:last-of-type { border-radius: 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; color: var(--text-soft); }
+  .nav .nav-sub a:hover { background: none; }
+  .nav .nav-sub a[aria-current="page"] { background: none; color: var(--text); }
+  /* Light/dark switch: sits at the right end of the Home row (no row of its own).
+     Top matches the menu's top padding; height matches a menu row. */
+  .theme-btn { display: none; }
+  .nav .nav-theme {
+    position: absolute;
+    top: .5rem;
+    right: calc(16px + .6rem);
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 .3rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* On/off switch: the knob shows a moon while dark (on, gold track) and a
+     sun in light mode (off) */
+  .theme-switch {
+    position: relative;
+    flex: none;
+    width: 64px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--line-2);
+    transition: background-color .2s ease;
+  }
+  .theme-knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fff;
+    color: #8A5A0E;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+    transition: transform .2s ease;
+  }
+  .theme-knob svg { width: 17px; height: 17px; }
+  .nav-theme .ts-moon, .nav-theme[aria-checked="true"] .ts-sun { display: none; }
+  .nav-theme[aria-checked="true"] .ts-moon { display: block; }
+  .nav-theme[aria-checked="true"] .theme-switch { background: var(--gold); }
+  .nav-theme[aria-checked="true"] .theme-knob { transform: translateX(30px); color: #0B0B0C; }
+  .nav-theme:focus-visible .theme-switch { outline: 2px solid var(--gold); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch, .theme-knob { transition: none; }
+}
+@keyframes menu-down { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .top.menu-open .nav { animation: none; }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { transition: none; }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; background: var(--bg); }
+.hero picture { display: block; }
+/* The looping video sits exactly on top of the photo and fades in once playing */
+.hero-video { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.hero-video.is-playing { opacity: 1; }
+/* 90px taller than the original crop, with the top kept in the same place,
+   so the extra 90px goes to the bottom under the slogan. On narrow screens,
+   where the photo runs out at the bottom, the shift is capped so the photo
+   still fills the box (a little sky is trimmed instead).
+   66.25vw = the image's full height at page width (799 / 1206). */
+.hero-img {
+  width: 100%;
+  height: calc(clamp(260px, 52vw, 620px) + 90px);
+  object-fit: cover;
+  object-position: 50% min(0px, max(
+    calc(clamp(260px, 52vw, 620px) + 90px - 66.25vw),
+    calc((clamp(260px, 52vw, 620px) - 66.25vw) * .55)
+  ));
+}
+
+
+/* ---------- Locator: modeled on the Reserved Instagram store-locator post ---------- */
+.locator {
+  padding: 3rem 0 4rem;
+  background: var(--bg);
+  color: var(--text);
+}
+.locator-head { text-align: center; margin-bottom: 1.75rem; }
+.locator-head img {
+  width: min(420px, 82%);
+  height: auto;
+  margin: 0 auto .4rem;
+  filter: drop-shadow(0 0 28px rgba(231, 177, 94, .28));
+}
+.locator-head h1 {
+  color: var(--text);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.tools { display: flex; gap: .75rem; flex-wrap: wrap; }
+.search {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 52px;
+  padding: 0 1rem;
+  background: var(--surface-2);
+  border: 2px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.search:focus-within { border-color: var(--text); }
+.search svg { width: 20px; height: 20px; flex: none; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+}
+.search input::placeholder { color: var(--placeholder); }
+.status { min-height: 1.5em; margin: .6rem 0 .8rem; color: var(--text); font-weight: 600; }
+
+.locator-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.map {
+  height: min(70vh, 560px);
+  background: #111;
+  z-index: 1;
+}
+
+/* Title above the store list, with a live count of the stores shown */
+.list-title {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  padding: 1.25rem 1.25rem .25rem 1.3rem;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 900;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.list-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  padding: 0 .45rem;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-size: .85rem;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
+}
+
+/* Legend, like the bottom-left list in the post: dot, city tag, store name */
+.store-list {
+  list-style: none;
+  margin: 0;
+  padding: 1rem .75rem 1.25rem;
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: .25rem;
+}
+.store-list li {
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+.store-list li:hover, .store-list li.active { background: var(--surface-3); }
+.store {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .6rem;
+  padding: .6rem .5rem .6rem 1.6rem;
+  position: relative;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+.store::before {
+  content: "";
+  position: absolute;
+  left: .55rem;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.store-city {
+  padding: .15rem .5rem;
+  border-radius: 4px;
+  background: var(--tag);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 80;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.store-name {
+  font-weight: 800;
+  font-variation-settings: "wdth" 80;
+  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: .02em;
+}
+.store-mi { font-style: normal; color: var(--gold-text); font-weight: 700; font-size: .9rem; }
+.dir {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  align-self: stretch;
+  color: var(--red);
+  text-decoration: none;
+  border-radius: 10px;
+}
+.dir svg { width: 26px; height: 26px; }
+.dir:hover { background: rgba(229, 57, 53, .15); }
+
+@media (min-width: 860px) {
+  /* List sits beside the map at full height, no scrolling; the map stretches to match */
+  .locator-grid { grid-template-columns: 1fr 330px; align-items: stretch; }
+  .map { height: auto; min-height: 640px; }
+  .list-col { border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; }
+  .list-title { padding-top: 1.25rem; }
+}
+
+/* Map markers: gold pin (tip = store), colored city tag, store logo with a glow */
+.mk-wrap { background: none; border: 0; }
+/* The marker box is much bigger than what's drawn in it. Only the pin, tag and
+   logo take clicks, so the empty part doesn't steal clicks from a neighbor.
+   (Beats Leaflet's .leaflet-marker-icon.leaflet-interactive rule.) */
+.leaflet-marker-icon.leaflet-interactive.mk-wrap { pointer-events: none; }
+.mk-pin, .mk-city, .mk-logo { pointer-events: auto; }
+.mk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160px;
+  transform-origin: 50% 34px;
+  transition: transform .15s ease;
+}
+/* z-index: a logo shifted up never covers its own pin's tip (the store) */
+.mk-pin { position: relative; z-index: 1; width: 26px; height: 34px; flex: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .8)); }
+.mk-city {
+  margin-top: 2px;
+  padding: .1rem .45rem;
+  border-radius: 4px;
+  background: var(--tag);
+  color: #fff;
+  font: 800 .78rem/1.3 "Archivo", sans-serif;
+  font-variation-settings: "wdth" 80;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+/* Leaflet forces width:auto and max-width/height:none on marker images, so match
+   its specificity. Logos come in two shapes: square crests stop at the height
+   cap, wide wordmarks at the width cap, so both read about the same size. */
+.leaflet-container .leaflet-marker-pane .mk-logo {
+  width: auto !important;
+  height: auto !important;
+  max-width: 136px !important;
+  max-height: 80px !important;
+  margin-top: 3px;
+  filter: drop-shadow(0 0 10px var(--tag)) drop-shadow(0 0 4px rgba(0, 0, 0, .9));
+}
+.mk-body { display: flex; flex-direction: column; align-items: center; transition: transform .2s ease; }
+.mk-wrap:hover .mk { transform: scale(1.1); }
+.z-far .mk-city { display: none; }
+/* Logo would cover a neighbor: show just the gold pin until there's room */
+.mk.no-logo .mk-body { visibility: hidden; }
+.z-far.leaflet-container .leaflet-marker-pane .mk-logo { max-width: 100px !important; max-height: 58px !important; }
+/* Zoomed out: shift crowded logos sideways (per-store nudge in stores.js) */
+.z-nudge .mk-body { transform: translate(calc(var(--nx) * var(--nk, 1)), calc(var(--ny) * var(--nk, 1))); }
+/* Phone-width overview (zoom < 8): stores sit closer together on screen, so
+   logos get smaller and the nudges shrink to match */
+.z-vfar { --nk: .55; }
+.z-vfar.leaflet-container .leaflet-marker-pane .mk-logo { max-width: 76px !important; max-height: 44px !important; }
+.z-vfar .mk-pin { transform: scale(.8); transform-origin: 50% 100%; }
+
+/* "Use two fingers to move the map" notice (leaflet-gesture-handling) */
+.leaflet-gesture-handling-touch-warning:after,
+.leaflet-gesture-handling-scroll-warning:after {
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.leaflet-popup-content-wrapper { border-radius: 12px; background: #fff; color: #111; }
+.leaflet-popup-tip { background: #fff; }
+.leaflet-popup-content { margin: 14px 16px; font-family: "Archivo", sans-serif; }
+.pop { display: grid; gap: .35rem; }
+.pop strong { font-size: 1.1rem; font-variation-settings: "wdth" 115; }
+.pop span { color: #555; font-size: .92rem; line-height: 1.35; }
+.pop .btn { margin-top: .4rem; justify-self: start; }
+.leaflet-container a.btn-red { color: var(--white); }
+
+/* Black-and-gray map like the post: grayscale, inverted, darkened */
+.map.leaflet-container { background: #111; }
+.leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(.78) contrast(1.35); }
+.leaflet-bar a { background: var(--surface-2); color: var(--text); border-bottom-color: var(--map-line); }
+.leaflet-bar a:hover { background: var(--line); color: var(--text); }
+.leaflet-control-attribution.leaflet-control { background: rgba(0, 0, 0, .7); color: #999; }
+.leaflet-control-attribution a { color: #ccc; }
+/* Light mode: show the street map as-is (light), with a light credit line */
+:root[data-theme="light"] .map.leaflet-container { background: var(--surface-2); }
+:root[data-theme="light"] .leaflet-tile-pane { filter: none; }
+:root[data-theme="light"] .leaflet-container .leaflet-marker-pane .mk-logo {
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .95)) drop-shadow(0 0 5px rgba(0, 0, 0, .7)) drop-shadow(0 0 10px var(--tag));
+}
+:root[data-theme="light"] .leaflet-control-attribution.leaflet-control { background: rgba(255, 255, 255, .8); color: #555; }
+:root[data-theme="light"] .leaflet-control-attribution a { color: #333; }
+
+/* ---------- Subscribe ---------- */
+.subscribe { background: var(--surface); color: var(--text); padding: 3.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+/* Strain logo strip (Store Locator): glides left at a steady speed and loops.
+   lineup.js moves it; a sideways drag scrubs it, vertical swipes scroll the page. */
+.lineup { --sw: min(64vw, 320px); padding: .5rem 0 1.5rem; } /* sits on the page background, no band */
+.lineup-view { overflow: hidden; touch-action: pan-y; padding: 0; }
+.lineup-track { display: flex; gap: 0; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform; }
+.lineup-slide { flex: 0 0 var(--sw); }
+/* No card: the logo floats on the page with a soft glow of its own color */
+.lineup-stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow) 32%, transparent), transparent);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.lineup-stage img { width: 86%; height: 80%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .3)); pointer-events: none; }
+a.lineup-stage { -webkit-tap-highlight-color: transparent; }
+a.lineup-stage:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: var(--radius); }
+.sub-inner { display: grid; gap: 2rem; align-items: center; }
+/* Keep the crest's own 640x563 shape; never stretch it */
+.crest { width: min(180px, 55%); height: auto; aspect-ratio: 640 / 563; object-fit: contain; margin-inline: auto; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .35)); }
+.sub-body p { margin: .6rem 0 1.25rem; color: var(--muted); font-size: 1.1rem; }
+.sub-form { display: flex; gap: .6rem; flex-wrap: wrap; }
+.sub-form input[type="email"] {
+  flex: 1 1 240px;
+  min-height: 52px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+.sub-form input[type="email"]::placeholder, .gate-join input::placeholder { color: var(--placeholder); }
+.sub-form input[type="email"]:focus { outline: 0; border-color: var(--text); }
+.hp { position: absolute; left: -9999px; opacity: 0; }
+.form-msg { min-height: 1.5em; margin: .75rem 0 0; font-weight: 700; }
+.form-msg.ok { color: var(--text); }
+.form-msg.err { color: var(--err); }
+
+@media (min-width: 760px) {
+  .sub-inner { grid-template-columns: 300px 1fr; gap: 3rem; }
+  .crest { width: 100%; }
+}
+/* Light mode: no dark shadow under the crest or the big R. On cream it
+   showed as a gray smudge instead of blending into the page. */
+:root[data-theme="light"] .crest,
+:root[data-theme="light"] .coll-cta img,
+:root[data-theme="light"] .lost img { filter: none; }
+
+/* ---------- Footer ---------- */
+.foot { background: var(--bg); color: var(--muted); }
+/* Home: thin gold line on top instead of the color stripe, same gold as the Coming Soon card */
+.foot-gold { border-top: 1px solid rgba(231, 177, 94, .35); }
+.foot-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding: 1.75rem 0 2rem; }
+.foot-inner p { margin: 0; }
+.fine { font-size: .85rem; margin-left: auto !important; }
+/* Reserved's state license number, just above the Instagram handle */
+.lic { font-size: .8rem; letter-spacing: .02em; }
+.ig-link { display: inline-flex; align-items: center; gap: .45rem; color: var(--gold-text); font-weight: 700; text-decoration: none; }
+.ig-link:hover { text-decoration: underline; }
+.ig-link svg { width: 22px; height: 22px; flex: none; }
+/* Wider than phones: logo over the links on the left,
+   Instagram over the 21+ line on the right */
+@media (min-width: 641px) {
+  .foot-inner { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1.5rem; }
+  .foot-inner > img { grid-area: 1 / 1; justify-self: start; }
+  .foot-inner .ig-link { grid-area: 1 / 2; justify-self: end; align-self: end; }
+  /* License stacked on the Instagram handle, in the same cell */
+  .foot-inner .lic { grid-area: 1 / 2; justify-self: end; align-self: end; margin-bottom: 2.1rem; }
+  .foot-inner .foot-links { grid-area: 2 / 1; }
+  .foot-inner .fine { grid-area: 2 / 2; justify-self: end; align-self: start; margin-left: 0 !important; }
+}
+
+/* ---------- Age gate ---------- */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  padding: 16px;
+  background: var(--gate-bg);
+  backdrop-filter: blur(6px);
+  /* Swipes stay in the gate. It scrolls only if the keyboard leaves the card
+     too little room; margin:auto on the card centers it without cutting off
+     its top when it's taller than the screen. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.gate[hidden] { display: none; }
+.gate-card {
+  margin: auto;
+  width: min(420px, 100%);
+  padding: 2rem 1.75rem 2.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  text-align: center;
+  box-shadow: var(--card-shadow);
+}
+.gate-card img { width: 150px; margin: 0 auto 1rem; height: auto; aspect-ratio: 640 / 563; object-fit: contain; }
+.gate-card h2 { font-size: 1.7rem; }
+.gate-note { margin: 1rem auto 0; max-width: 30ch; font-size: .78rem; line-height: 1.4; opacity: .75; }
+.gate-actions { display: flex; gap: .75rem; justify-content: center; margin-top: 1.5rem; position: relative; z-index: 501; }
+/* Step 2: email + ZIP. Above the stitch line so taps reach the fields. */
+.gate-join { position: relative; z-index: 501; display: grid; gap: .65rem; }
+.gate-join[hidden] { display: none; }
+.gate-join h2 { margin-bottom: .1rem; }
+.gate-sub { margin: 0 0 .5rem; color: var(--muted); font-size: .98rem; }
+.gate-join input:not(.hp) {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+.gate-join input:focus { outline: 0; border-color: var(--text); }
+.gate-join input[aria-invalid="true"] { border-color: var(--err); }
+.gate-join .btn { width: 100%; margin-top: .25rem; }
+.gate-join .form-msg { margin: 0; }
+.gate-join .form-msg:empty { min-height: 0; }
+.gate-join .gate-note { margin-top: 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  /* Hero: show the whole photo at its own shape, so no wall art is cut off */
+  .hero-img { height: auto; aspect-ratio: 1206 / 799; object-position: center; }
+
+  .locator { padding: 2rem 0 2.5rem; }
+  .locator-head { margin-bottom: 1.25rem; }
+  .locator-head img { width: min(300px, 78%); }
+  .tools .btn { flex: 1 1 100%; }
+  .status:empty { min-height: 0; margin: .4rem 0; }
+  .leaflet-control-attribution.leaflet-control { font-size: 9px; }
+
+  /* Store list: its own scroll box on phones (about 4.5 rows show, so the cut-off
+     row hints there's more). The fade at the bottom goes away at the end. */
+  .store-list {
+    max-height: 330px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  }
+  .store-list.at-end { -webkit-mask-image: none; mask-image: none; }
+
+  .subscribe { padding: 2.5rem 0 2.75rem; }
+  .sub-body { text-align: center; }
+  .sub-form .btn { flex: 1 1 100%; }
+  .form-msg:empty { min-height: 0; margin: 0; }
+
+  .foot-inner { flex-direction: column; text-align: center; gap: .6rem; padding: 1.75rem 0 2rem; }
+  .fine { margin-left: 0 !important; }
+  .foot-links { justify-content: center; }
+}
+
+/* Narrow phones: city tag above the store name on every row, so all rows match */
+@media (max-width: 440px) {
+  .store { flex-direction: column; align-items: flex-start; gap: .25rem; padding-top: .5rem; padding-bottom: .5rem; }
+  .store::before { top: calc(.5rem + .8rem); } /* line the dot up with the city tag */
+  .store-list { gap: .1rem; }
+}
+
+/* ======================================================================
+   Shared across pages
+   ====================================================================== */
+.eyebrow {
+  margin: 0 0 .6rem;
+  color: var(--gold-text);
+  font-size: .85rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+/* Embroidered-patch stitch inside colored tiles and product art */
+.tile::after, .card-art::after, .sheet-art::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: var(--stitch);
+  border-radius: calc(var(--radius) - 6px);
+  pointer-events: none;
+}
+/* Category color glow behind the crest */
+.tile, .card-art, .sheet-art {
+  position: relative;
+  background: var(--cat);
+  background: radial-gradient(circle at 50% 38%, var(--cat), color-mix(in srgb, var(--cat) 30%, #0B0B0C) 78%);
+}
+
+/* ======================================================================
+   Home
+   ====================================================================== */
+/* Find a Store at the bottom of the page */
+.home-cta { background: var(--bg); text-align: center; }
+.home-cta .wrap { padding: 2.5rem 0 3rem; }
+
+/* Coming Soon: 2 across on phones, 4 across on wider screens */
+.coming { padding: 0 0 2.5rem; }
+/* Bordered panel, same gold edge as the store card below it */
+.coming-card {
+  padding: 1.5rem 1.25rem 1.25rem;
+  border: 1px solid rgba(231, 177, 94, .35);
+  border-radius: calc(var(--radius) + 6px);
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(231, 177, 94, .14), transparent 60%),
+    var(--surface);
+  box-shadow: 0 0 60px rgba(231, 177, 94, .12);
+}
+@media (min-width: 760px) { .coming-card { padding: 2.25rem 2.5rem 2.5rem; } }
+/* Home: the line under Coming Soon uses the card's gold edge */
+.coming + .subscribe { border-top-color: rgba(231, 177, 94, .35); border-bottom: 0; } /* footer's gold line takes over below */
+/* Phones: "View all locations" drops under the heading instead of crowding it */
+.coming-card .sec-head { flex-wrap: wrap; row-gap: 0; }
+/* Narrowest phones: tighter padding and narrower letters so a city name like
+   VICTORVILLE fits on one line */
+@media (max-width: 360px) {
+  .coming-card { padding-inline: 1rem; }
+  .coming-card .soon-list { gap: .6rem; }
+  .coming-card .soon-card { padding-inline: .4rem; }
+  .coming-card .soon-card h3 { font-variation-settings: "wdth" 100; letter-spacing: 0; }
+}
+/* Find a Store box: search bar, then a row of city chips */
+.find-card .tools { margin-bottom: 1rem; }
+.city-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.city-chips:empty { min-height: 84px; } /* hold the space until home.js fills it */
+.city-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .4rem .95rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.city-chips a:hover, .city-chips a:focus-visible { border-color: var(--gold); color: var(--gold-text); }
+/* Coming Soon now sits under the box */
+.coming-soon { margin-top: 2.25rem; }
+
+.soon-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.soon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.1rem .75rem 1.2rem;
+  background: var(--bg);
+  border: 1px solid rgba(231, 177, 94, .6); /* gold */
+  border-radius: var(--radius);
+}
+.soon-card svg {
+  width: 56px;
+  height: 56px;
+  padding: 10px;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: var(--tag);
+  color: var(--white);
+  box-shadow: inset 0 0 0 2px rgba(231, 177, 94, .6); /* gold ring */
+}
+.soon-card h3 {
+  margin: 0;
+  font-size: clamp(.95rem, 4.4vw, 1.1rem); /* smaller on the narrowest phones so words fit */
+  font-weight: 900;
+  font-variation-settings: var(--wide);
+  line-height: 1.1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere; /* a long city name never pushes the card wider */
+}
+.soon-card p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.3; }
+.soon-list:empty { min-height: 340px; } /* hold the space until home.js fills it */
+@media (min-width: 760px) {
+  .soon-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .soon-list:empty { min-height: 170px; }
+}
+
+/* Home: skinny scrolling strip of categories under the color thread */
+/* Whole-pixel height and its own drawing layer: the moving text is redrawn on
+   its own, never the section around it, so no seams at odd zoom levels. */
+.ticker {
+  display: flex; align-items: center; overflow: hidden;
+  box-sizing: border-box; height: 34px;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  contain: paint; isolation: isolate;
+}
+.ticker-track {
+  flex: none; display: flex; margin: 0; padding: 0; list-style: none;
+  font: 800 13px/13px "Archivo", sans-serif; font-variation-settings: "wdth" 112;
+  will-change: transform;
+  text-transform: uppercase; letter-spacing: .2em;
+  color: var(--text); white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+}
+.ticker-track li { display: flex; align-items: center; }
+/* Separator: a small sharp gold diamond */
+.ticker-track li::after { content: ""; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); margin: 0 1.3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track { animation: ticker 46s linear infinite; }
+}
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+.home-cats { padding: 2rem 0 2.5rem; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.sec-head h2 { text-transform: uppercase; letter-spacing: .02em; }
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 44px;
+  color: var(--gold-text);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.see-all svg { width: 20px; height: 20px; }
+.see-all:hover { text-decoration: underline; }
+
+/* Category tiles: a swipe row on phones, one row of five on wide screens */
+.tiles {
+  list-style: none;
+  margin: 0 -16px;
+  padding: 0 16px .5rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 44%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+.tiles::-webkit-scrollbar { display: none; }
+.tiles li { scroll-snap-align: start; }
+.tiles:empty { min-height: 190px; } /* hold the row's space until home.js fills it */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 1.25rem .75rem 1.1rem;
+  border-radius: var(--radius);
+  color: var(--white); /* on the category color, both modes */
+  text-align: center;
+  text-decoration: none;
+  transition: transform .15s ease;
+  container-type: inline-size; /* lets .tile-name size itself to the card */
+}
+.tile:hover { transform: translateY(-3px); }
+.tile img { width: 72%; height: auto; aspect-ratio: 640 / 563; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)); }
+.tile-name { margin-top: .7rem; font-weight: 900; font-variation-settings: "wdth" 100; font-size: 1.05rem; font-size: min(1.05rem, 9.5cqi); text-transform: uppercase; white-space: nowrap; }
+/* 9.5cqi keeps the longest name (CONCENTRATES) inside the stitching on narrow cards */
+.tile-n { font-size: .85rem; opacity: .85; }
+@media (min-width: 760px) {
+  .tiles { margin: 0; padding: 0; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); overflow: visible; }
+}
+
+/* Home Collection: gold detail. A soft gold glow behind the section, a gold
+   sheen across each tile, a thin gold edge and gold stitching. Home only; the
+   Collection page cards keep their white stitch. */
+.home-cats {
+  background:
+    radial-gradient(55% 90% at 0% 0%, rgba(231, 177, 94, .10), transparent 65%),
+    radial-gradient(45% 80% at 100% 0%, rgba(231, 177, 94, .07), transparent 65%); /* both fade out before the bottom edge */
+}
+.home-cats .tile {
+  background:
+    linear-gradient(160deg, rgba(231, 177, 94, .22), rgba(231, 177, 94, 0) 42%),
+    radial-gradient(circle at 50% 38%, var(--cat), color-mix(in srgb, var(--cat) 30%, #0B0B0C) 78%);
+  box-shadow: inset 0 0 0 1px rgba(231, 177, 94, .4);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.home-cats .tile::after { border-color: rgba(231, 177, 94, .55); }
+.home-cats .tile:hover, .home-cats .tile:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(231, 177, 94, .75), var(--gold-glow-strong);
+}
+@media (prefers-reduced-motion: reduce) { .home-cats .tile { transition: none; } }
+
+
+
+
+/* ======================================================================
+   Collection
+   ====================================================================== */
+.coll-head { padding: 2.5rem 0 1.5rem; text-align: center; }
+.coll-sub { margin: .75rem auto 0; max-width: 36ch; color: var(--muted); font-size: 1.1rem; }
+
+/* Category chips: stick under the header while scrolling */
+.chips-bar {
+  position: sticky;
+  /* 1px under the header (which sits on top), so no sliver of page ever
+     shows between them while scrolling; the header's border is the divider */
+  top: calc(var(--head-h, 72px) - 1px);
+  z-index: 900;
+  background: var(--head-bg);
+  backdrop-filter: blur(8px);
+  border-block: 1px solid var(--line);
+}
+.chips {
+  display: flex;
+  gap: .5rem;
+  min-height: calc(44px + 1.4rem); /* chip height + padding, so the bar is full size before the chips load */
+  padding: .7rem 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  font-variation-settings: "wdth" 105;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip:hover { border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.chip-n { font-size: .8rem; opacity: .65; }
+
+.shelf { padding: 1.75rem 0 3rem; }
+/* The products are drawn by collection.js. Until then, hold the space so the
+   section below doesn't flash up into view and then get shoved down. */
+.shelf:empty { min-height: 100vh; }
+.shelf-cat + .shelf-cat { margin-top: 2.75rem; }
+.shelf-head { margin-bottom: 1rem; }
+.shelf-head h2 { font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: .02em; text-transform: uppercase; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1000px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--line-2); }
+.card:active { transform: scale(.98); }
+.card-art { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius) var(--radius) 0 0; }
+.art-crest { width: 66%; height: auto; aspect-ratio: 640 / 563; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)); }
+.has-photo { background: #111; }
+.has-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Sheet photos fill the 4:3 frame instead of sizing it: a full-size square
+   photo (Lila's Lotus, the badders) otherwise stretched the frame to a
+   square, taller than every other product's sheet. */
+.sheet-art.has-photo img { position: absolute; inset: 0; }
+/* The open card shows the whole square photo instead of cropping it to 4:3.
+   Every product photo is shot on pure white, so the frame is white too and
+   the sides blend in. */
+.sheet-art.has-photo { background: #fff; }
+.sheet-art.has-photo img { object-fit: contain; }
+/* Logos and labels with a see-through background: whole, on the category color */
+.has-cutout img { width: 80%; height: 80%; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .55)); }
+.sheet-art.has-cutout img { width: 70%; height: 82%; }
+/* Cards: a bit smaller and lower so the "Coming soon" tag doesn't cover it */
+.card-art.has-cutout img { width: 68%; height: 68%; margin-top: 10%; }
+.card-body { display: grid; gap: .15rem; padding: .75rem .9rem 1rem; }
+.card-name { font-weight: 900; font-variation-settings: "wdth" 110; font-size: 1.05rem; line-height: 1.15; text-transform: uppercase; }
+.card-meta { color: var(--muted); font-size: .9rem; }
+.soon {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  background: rgba(11, 11, 12, .85);
+  color: var(--gold);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.soon-inline { position: static; display: inline-block; margin: .6rem 0 0; }
+
+/* Big Reserved R with the Find a Store button (About page) */
+.coll-cta { background: var(--surface); border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; }
+.coll-cta .wrap { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.coll-cta img { width: clamp(150px, 38vw, 260px); height: auto; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55)); }
+
+/* Product sheet: centered card on wide screens, slides up from the bottom on phones */
+body:has(.sheet[open]) { overflow: hidden; }
+.sheet {
+  width: min(520px, 100% - 32px);
+  max-width: none;
+  max-height: min(90vh, 780px);
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--sheet-shadow);
+}
+.sheet::backdrop { background: var(--sheet-dim); backdrop-filter: blur(4px); }
+.sheet-grip { display: none; }
+.sheet-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(11, 11, 12, .8);
+  color: var(--white);
+  cursor: pointer;
+}
+.sheet-close svg { width: 22px; height: 22px; }
+.sheet-art { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 0; }
+.sheet-art::after { border-radius: 12px; }
+.sheet-art .art-crest { width: 48%; }
+/* No sharp image yet: strain logo or the Reserved stamp, with a note under it */
+.sheet-art.art-soon { grid-auto-rows: min-content; align-content: center; gap: .6rem; }
+.sheet-art.art-soon .art-stamp { width: 44%; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .45)); }
+.sheet-art.art-soon .art-logo {
+  width: 72%;
+  max-height: min(44vw, 225px); /* about 58% of the 4:3 art box, leaving room for the note */
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .55));
+}
+.art-soon-text {
+  color: var(--white);
+  font-size: .85rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.sheet-info { padding: 1.25rem 1.4rem 1.5rem; }
+.sheet-cat {
+  display: inline-block;
+  margin: 0 0 .5rem;
+  padding: .15rem .55rem;
+  border-radius: 4px;
+  background: var(--cat);
+  color: var(--white); /* on the category color, both modes */
+  font-size: .8rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 80;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.sheet h2 { font-size: clamp(1.8rem, 6vw, 2.4rem); text-transform: uppercase; }
+.sheet-meta { margin: .35rem 0 0; color: var(--gold-text); font-weight: 800; }
+/* "Available in": the sizes a flower strain comes in */
+.sheet-label { margin: 1.1rem 0 .45rem; color: var(--muted); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.formats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.formats li {
+  padding: .35rem .75rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.sheet-desc {
+  margin: .9rem 0 0;
+  max-width: 34ch;
+  color: var(--muted);
+  font: 500 .82rem/1.55 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.sheet-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.sheet-actions .btn-red { flex: 1 1 200px; }
+.sheet .form-msg:empty { min-height: 0; margin: 0; }
+@media (max-width: 640px) {
+  .sheet {
+    width: 100%;
+    margin: auto 0 0;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet[open] { animation: sheet-up .28s cubic-bezier(.2, .8, .3, 1); }
+  .sheet-grip {
+    display: block;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 2;
+    width: 44px;
+    height: 5px;
+    margin-left: -22px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .55);
+  }
+  .sheet-actions .btn { flex: 1 1 100%; }
+}
+/* Directions sheet (Store Locator): no product art, so a smaller card on wide
+   screens, the close button and grip in page colors, and two stacked buttons */
+.dir-sheet { width: min(420px, 100% - 32px); }
+.dir-sheet .sheet-info { padding: 1.6rem 1.4rem 1.5rem; }
+.dir-sheet .sheet-label { margin: 0 0 .3rem; }
+.dir-sheet h2 { padding-right: 52px; font-size: clamp(1.6rem, 6vw, 2.1rem); }
+.dir-sheet .sheet-close { background: var(--surface-3); color: var(--text); }
+.dir-sheet .sheet-grip { background: var(--line-2); }
+.dir-sheet .sheet-actions .btn { flex: 1 1 100%; }
+@media (max-width: 640px) { .dir-sheet { width: 100%; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
+
+/* Phones: full-width buttons and full-bleed chip row */
+@media (max-width: 640px) {
+  .home-cta .btn { width: 100%; }
+  .chips-bar .wrap { width: 100%; }
+  .chips { padding-inline: 16px; }
+  .coll-head { padding: 1.75rem 0 1.25rem; }
+}
+
+
+/* ======================================================================
+   Info pages: About, FAQ, Privacy, Terms, 404
+   ====================================================================== */
+.page-head { padding: 2.5rem 0 1.75rem; text-align: center; }
+/* Contact Us: envelope before the title */
+.h1-icon { width: 1.15em; height: 1.15em; margin: -.15em .3em -.15em 0; vertical-align: -.08em; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+:root[data-theme="light"] .h1-icon { filter: none; }
+/* Envelope in the title's color with its edge and flap cut in the page's
+   color: white on black in dark mode, the exact inverse (black on cream) in light */
+.h1-icon .env-body { fill: var(--text); stroke: var(--bg); stroke-width: 1.5; }
+.h1-icon path { stroke: var(--bg); stroke-width: 1.5; }
+/* Carry Us storefront, same idea: solid in the title's color, the window and
+   door cut out in the page's color */
+.h1-icon .ic-solid { fill: var(--text); }
+.h1-icon .ic-cut { fill: var(--bg); stroke: none; }
+.h1-icon rect.ic-solid { stroke: var(--bg); stroke-width: 1.5; }
+/* Carry Us: the icon sits centered above the title */
+.h1-icon-top .h1-icon { display: block; width: 1.3em; height: 1.3em; margin: 0 auto .3em; }
+/* Narrow phones (under ~350px): shrink the title a little so the envelope
+   and "Contact Us" stay on one line. The pair is about 8.6em wide. */
+.h1-with-icon { font-size: min(clamp(2.3rem, 7vw, 4.6rem), calc((100vw - 32px) / 8.8)); }
+.page-sub { margin: .75rem auto 0; max-width: 40ch; color: var(--muted); font-size: 1.1rem; }
+.updated { margin: .5rem 0 0; color: var(--muted); font-size: .9rem; }
+
+/* Reading column: long text stays easy on the eyes */
+.prose { width: min(720px, 100% - 32px); margin-inline: auto; padding-bottom: 3.5rem; }
+.prose h2 {
+  margin: 2.25rem 0 .6rem;
+  font-size: clamp(1.25rem, 3.6vw, 1.6rem);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { color: var(--text-soft); }
+.prose ul { padding-left: 1.2rem; }
+.prose li + li { margin-top: .35rem; }
+.prose a { color: var(--gold-text); }
+.prose a.btn-red { color: var(--white); } /* buttons keep their own text color */
+.prose strong { color: var(--text); }
+
+/* About: short sections in patch-style cards */
+.about-grid { display: grid; gap: 14px; }
+.about-card { background: var(--surface); padding: 1.6rem 1.5rem 1.7rem; }
+.about-card h2 { margin-top: 0; }
+.about-card p { margin: 0; }
+.about-card p + p { margin-top: .75rem; }
+/* About: the R + Find a Store sits under the heading, so no band around it */
+.about-cta { background: none; border-top: 0; padding: 0 0 2rem; }
+@media (min-width: 760px) {
+  .about-grid { grid-template-columns: 1fr 1fr; }
+  .about-card:first-child { grid-column: 1 / -1; } /* 3 cards: wide one on top, two below */
+}
+
+/* FAQ: tap a question to open its answer */
+.faq { display: grid; gap: 10px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.faq details[open] { border-color: var(--line-2); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: .9rem 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  flex: none;
+  color: var(--gold-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform .15s ease;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details > div { padding: 0 1.2rem 1.1rem; }
+.faq details p { margin: 0; }
+.faq details p + p { margin-top: .6rem; }
+/* Lists and extra paragraphs inside an open section */
+.faq details > div > * + * { margin-top: .6rem; }
+.faq details ul { margin: 0; }
+/* Opened from a link: land below the sticky header, not under it */
+.faq details[id] { scroll-margin-top: calc(var(--head-h, 72px) + 12px); }
+
+/* Privacy & Terms: the short version as tiles; tap one to open its section */
+.prose .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.prose .glance li + li { margin-top: 0; }
+.prose .glance a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  height: 100%;
+  min-height: 112px;
+  padding: 1rem .75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--gold-glow);
+  color: var(--text);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.prose .glance a:hover { border-color: var(--line-2); box-shadow: var(--gold-glow-strong); }
+.prose .glance svg { width: 30px; height: 30px; color: var(--gold-text); }
+@media (min-width: 760px) { .prose .glance { grid-template-columns: repeat(4, 1fr); } }
+.prose .legal-intro { margin: 0 0 1.25rem; color: var(--muted); font-size: .95rem; }
+
+/* Footer page links */
+.foot-links { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; width: 100%; margin: 0; padding: 0; list-style: none; font-size: .9rem; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); text-decoration: none; }
+.foot-links a:hover { color: var(--text); text-decoration: underline; }
+
+/* 404 */
+.lost { padding: 3.5rem 0 4.5rem; text-align: center; }
+.lost img { width: clamp(150px, 38vw, 240px); height: auto; margin: 0 auto 1.75rem; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55)); }
+.lost p { margin: .9rem auto 1.75rem; max-width: 34ch; color: var(--muted); font-size: 1.1rem; }
+.lost-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+/* Gate: links to the policies */
+.gate-note a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+
+/* Contact form */
+.contact-form { display: grid; gap: .35rem; background: var(--surface); padding: 1.75rem 1.5rem 2rem; }
+.contact-form label { margin-top: .7rem; font-weight: 800; }
+.contact-form label:first-of-type { margin-top: 0; }
+.contact-form input:not(.hp, .drop-input), .contact-form textarea, .contact-form select {
+  width: 100%;
+  min-height: 50px;
+  padding: .7rem 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+}
+.contact-form textarea { min-height: 160px; resize: vertical; }
+.contact-form #w-msg { min-height: 104px; } /* Carry Us notes: optional, so a shorter box */
+/* Dropdown (Carry Us state): our own arrow instead of the browser's */
+.contact-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%238A8A90' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 20px;
+}
+.contact-form ::placeholder { color: var(--placeholder); }
+.contact-form :is(input, textarea, select):focus { outline: 0; border-color: var(--text); }
+.contact-form [aria-invalid="true"] { border-color: var(--err); }
+.contact-form .btn { margin-top: 1.1rem; }
+.contact-form .opt { color: var(--muted); font-weight: 400; }
+.contact-form .form-msg { margin: .25rem 0 0; }
+.contact-form .form-msg:empty { min-height: 0; }
+.form-note { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; }
+/* Carry Us: required stars, hints under a box, and the attachments drop box */
+.contact-form .req { color: var(--red); font-weight: 800; }
+/* Carry Us choices: tap-to-pick pills (radio buttons underneath) */
+.contact-form .choices { min-width: 0; margin: .7rem 0 0; padding: 0; border: 0; }
+.contact-form .choices legend { padding: 0; margin-bottom: .35rem; font-weight: 800; }
+.contact-form .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.contact-form label.choice { position: relative; margin: 0; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.contact-form .choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.contact-form .choice span {
+  display: flex;
+  flex-direction: column; /* icon above the words */
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-height: 74px;
+  height: 100%;
+  padding: .65rem .5rem;
+  border: 2px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1.2;
+  text-align: center;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.contact-form .choice svg { width: 22px; height: 22px; flex: none; color: var(--gold-text); }
+/* Hover only with a mouse: on phones it would stick after a tap */
+@media (hover: hover) { .contact-form .choice:hover span { border-color: var(--text); } }
+.contact-form .choice input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 2px; }
+/* Picked: gold edge, gold tint */
+.contact-form .choice input:checked + span {
+  border-color: var(--gold-text);
+  background: color-mix(in srgb, var(--gold) 18%, var(--surface-2));
+}
+.contact-form .choices[aria-invalid="true"] .choice span { border-color: var(--err); }
+
+/* Phone: US flag and +1 in a slim box, left of the number */
+.contact-form .tel-row { display: flex; gap: .5rem; }
+.contact-form .tel-row input { flex: 1; min-width: 0; }
+.contact-form .tel-cc {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  flex: none;
+  min-height: 50px;
+  padding: 0 .75rem;
+  border: 2px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: .95rem;
+  font-weight: 500;
+}
+.contact-form .tel-flag { width: 22px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); }
+.contact-form .field-hint { margin: .1rem 0 0; color: var(--muted); font-size: .85rem; }
+.contact-form .field-label { margin-top: .7rem; font-weight: 800; }
+.contact-form label.drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  margin-top: 0;
+  padding: 1.35rem 1rem 1.25rem;
+  border: 2px dashed var(--line-2);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-size: .98rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.drop-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+  color: var(--gold-text);
+  transition: transform .15s ease;
+}
+.drop-icon svg { width: 24px; height: 24px; }
+.drop-text strong { color: var(--gold-text); font-weight: 800; }
+.contact-form label.drop:hover, .contact-form label.drop:focus-within { border-color: var(--gold-text); }
+.contact-form label.drop:has(.drop-input[aria-invalid="true"]) { border-color: var(--err); } /* no license added yet */
+/* Files dragged over the box: it lights up gold and the arrow lifts */
+.contact-form label.drop.over { border-color: var(--gold-text); background: color-mix(in srgb, var(--gold) 12%, var(--surface-2)); }
+.contact-form label.drop.over .drop-icon, .contact-form label.drop:hover .drop-icon { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .drop-icon { transition: none; } }
+.drop-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.contact-form .drop-list { display: grid; gap: .35rem; margin: .2rem 0 0; padding: 0; list-style: none; }
+.contact-form .drop-list li + li { margin-top: 0; } /* the gap spaces them, not the page's list style */
+.drop-list:empty { display: none; }
+.drop-list li { display: flex; align-items: center; gap: .5rem; padding: .35rem .35rem .35rem .9rem; border-radius: 10px; background: var(--surface-2); font-size: .92rem; }
+.drop-list .f-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop-list .f-size { color: var(--muted); font-size: .85rem; }
+.drop-list button { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.drop-list button:hover { background: var(--surface-3); }
+.drop-list svg { width: 18px; height: 18px; }
+@media (min-width: 640px) { .contact-form { padding: 2.25rem 2.5rem 2.5rem; } .contact-form .btn { justify-self: start; } }
+
+/* ---------- Gold glow on every box (Home Collection tiles: only on hover) ---------- */
+.soon-card, .locator-grid, .card, .about-card, .faq details, .contact-form { box-shadow: var(--gold-glow); }
+.coming-card { box-shadow: 0 0 60px rgba(231, 177, 94, .12), var(--gold-glow); }
+.gate-card { box-shadow: var(--card-shadow), var(--gold-glow); }
+.sheet { box-shadow: var(--sheet-shadow), var(--gold-glow); }
+/* Boxes you can tap glow a little brighter on hover */
+.card { transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.card:hover, .faq details:hover { box-shadow: var(--gold-glow-strong); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* ---------- Find a Store ---------- */
+/* The heading opens the Store Locator; it looks like a plain heading */
+.find-link { color: inherit; text-decoration: none; }
+.find-link:hover { color: var(--gold-text); }
+/* Phones: no city chips and no "View map" (the heading does that job) */
+@media (max-width: 640px) {
+  .find-card .city-chips, .find-card .find-map { display: none; }
+}
+/* Contact form, phones: the button is full width, so the lines under it center too */
+@media (max-width: 639px) {
+  .contact-form .form-note, .contact-form .form-msg { text-align: center; }
+}
+
+/* ======================================================================
+   Tiger Ztripez and Terp Tunnel pages: a header with the logo and the
+   question, then what's inside beside the menu image
+   ====================================================================== */
+.tz { --tz: #E8641B; }
+:root[data-theme="light"] .tz { --tz: #B8480C; } /* deeper orange reads on cream */
+/* Terp Tunnel: the gold of its logo */
+.tz .edu-terp { --tz: var(--gold); }
+:root[data-theme="light"] .tz .edu-terp { --tz: #8A5A0E; }
+.tz-hero { padding: 3.5rem 0 2.5rem; text-align: center; }
+.tz-hero h1 {
+  color: var(--tz);
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  line-height: .95;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.tz-hero h1 span { display: block; }
+/* Product headers: a dark band with a warm glow, the product's logo, and
+   the question under it. Dark in both themes, like a banner. Tiger Ztripez
+   in orange, Terp Tunnel in gold. */
+.edu { --hero-glow: rgba(232, 100, 27, .32); --hero-line: #E8641B; --hero-text: #F07A2E; }
+.edu-terp { --hero-glow: rgba(231, 177, 94, .28); --hero-line: #E7B15E; --hero-text: #F0BE6A; }
+.edu .tz-hero {
+  padding: 2.5rem 0 3rem;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 45%, var(--hero-glow), transparent 70%),
+    linear-gradient(180deg, #17100B, #0B0807);
+  border-bottom: 3px solid var(--hero-line);
+}
+.tz-logo {
+  display: block;
+  width: min(62vw, 320px);
+  height: auto;
+  margin: 0 auto 1.25rem;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .6));
+}
+.edu-terp .tz-logo { width: min(56vw, 280px); }
+.edu .tz-hero h1 { color: var(--hero-text); text-shadow: 0 4px 24px rgba(0, 0, 0, .55); }
+@media (min-width: 860px) { .edu .tz-hero { padding: 3rem 0 4rem; } }
+.edu .tz-what { padding-top: 3rem; }
+
+/* The Reserved List: a gold title over a gold line (the same 3px line the
+   old header band had), then the Gold Card (flips on tap), its sign-up form,
+   and three steps. */
+.list-head { padding-bottom: 0; }
+.list-head h1 { color: var(--gold-text); }
+.list-head + .list-page { padding-top: 1.75rem; }
+.list-page { display: grid; justify-items: center; gap: 2.25rem; max-width: 760px; padding-top: 2.5rem; padding-bottom: 4rem; }
+
+.pass {
+  position: relative;
+  width: min(100%, 400px);
+  aspect-ratio: 1.586; /* a bank card */
+  cursor: pointer;
+  perspective: 1200px;
+  -webkit-tap-highlight-color: transparent;
+}
+.pass-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.pass.is-flipped .pass-in { transform: rotateY(180deg); }
+.pass-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(231, 177, 94, .55);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 80% 70% at 30% 20%, rgba(231, 177, 94, .3), transparent 65%),
+    linear-gradient(135deg, #22170D, #0B0807 70%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 220, 160, .25);
+  color: #F0BE6A;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pass-back { transform: rotateY(180deg); align-items: flex-start; gap: .85rem; padding-left: 1.75rem; }
+.pass-front img { width: 38%; height: auto; filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .6)); }
+.pass-name { font-size: clamp(1.3rem, 6vw, 1.7rem); font-weight: 900; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+.pass-member {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .75rem .3rem .45rem;
+  border-radius: 999px;
+  background: #E7B15E;
+  color: #0B0807;
+  font-size: .85rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.pass-member svg { width: 16px; height: 16px; }
+.pass-perk { display: flex; align-items: center; gap: .7rem; color: #F5EEDF; font-size: clamp(1rem, 4.6vw, 1.2rem); font-weight: 800; text-align: left; }
+.pass-perk svg { flex: none; width: 26px; height: 26px; color: #E7B15E; }
+/* APPLY until they apply, then APPLIED and their pickup shop */
+.pass[data-member="no"] .pass-member, .pass[data-member="no"] .pass-shop, .pass[data-member="yes"] .pass-join { display: none; }
+.pass-join {
+  min-width: 140px;
+  min-height: 44px;
+  margin-top: .15rem;
+  padding: .5rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F6D08A, #E7B15E 55%, #C98F32);
+  box-shadow: 0 6px 18px rgba(231, 177, 94, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+  color: #0B0807;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.pass-join:active { transform: scale(.97); }
+.pass-join:focus-visible { outline: 3px solid #F5EEDF; outline-offset: 3px; }
+.pass-shop { color: rgba(245, 238, 223, .8); font-size: .85rem; font-weight: 700; }
+/* Flip button: always on top, bottom right, outside the turning card */
+.pass-flip {
+  position: absolute;
+  right: .35rem;
+  bottom: .35rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: rgba(231, 177, 94, .75);
+  cursor: pointer;
+}
+.pass-flip svg { width: 20px; height: 20px; }
+.pass-flip:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; }
+@media (hover: hover) { .pass:hover .pass-face { box-shadow: 0 22px 48px rgba(0, 0, 0, .5), 0 0 0 1px rgba(231, 177, 94, .7), inset 0 1px 0 rgba(255, 220, 160, .25); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* A little nudge on first view so it reads as something to tap */
+  .pass-in { animation: pass-nudge 1.2s .8s ease-in-out both; }
+  @keyframes pass-nudge { 0%, 100% { transform: rotateY(0); } 40% { transform: rotateY(-14deg); } 70% { transform: rotateY(6deg); } }
+  .pass.is-flipped .pass-in { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pass-in { transition: none; } }
+
+.gold-done { margin: -1.25rem 0 0; text-align: center; }
+.gold-done:empty { display: none; }
+/* Gold Card sign-up: the Contact form's boxes and tap tiles */
+.gold-form { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); }
+.gold-form[hidden] { display: none; }
+
+/* Three steps joined by a gold line */
+.list-steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin: 0; padding: 0; list-style: none; }
+.list-steps::before { content: ""; position: absolute; top: 31px; left: 16.7%; right: 16.7%; height: 2px; background: linear-gradient(90deg, var(--tz), var(--line-2), var(--tz)); }
+.list-steps li { position: relative; display: grid; justify-items: center; gap: .6rem; font-weight: 800; line-height: 1.15; text-align: center; }
+.list-steps svg { box-sizing: content-box; width: 28px; height: 28px; padding: 16px; border: 2px solid var(--tz); border-radius: 50%; background: var(--bg); color: var(--tz); }
+
+
+
+.tz-what { display: grid; gap: 1.75rem; padding-bottom: 3.5rem; }
+.tz-copy p { margin: 1rem 0 1.5rem; max-width: 34ch; color: var(--text-soft); font-size: 1.2rem; }
+.tz-photo { margin: 0; border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--gold-glow); }
+.tz-photo img { width: 100%; height: auto; }
+/* Tiger Ztripez, what's inside: the drawing, then 2.0g split by weight.
+   Flower #1F7A4D and resin #C27C0E pass the colorblind checks on both
+   themes; the parts are also named in the legend and on tap. */
+.tz-roll { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 0 1.25rem; }
+.roll-paper { fill: none; stroke: var(--text); stroke-opacity: .55; stroke-width: 1.5; stroke-linejoin: round; }
+.roll-twist { fill: var(--surface-3); stroke: var(--text); stroke-opacity: .55; stroke-width: 1.5; stroke-linejoin: round; }
+.roll-end { stroke: var(--text); stroke-opacity: .55; stroke-width: 1.5; }
+.roll-tip { fill: var(--text); fill-opacity: .08; stroke: var(--text); stroke-opacity: .6; stroke-width: 1.5; }
+.roll-tip-shine { stroke: var(--text); stroke-opacity: .3; stroke-width: 2; stroke-linecap: round; }
+.roll-call path { fill: none; stroke: var(--text); stroke-opacity: .6; stroke-width: 1.2; }
+.roll-call circle { fill: var(--text); }
+.roll-call text { fill: var(--text); font: 800 11.5px/1 Archivo, sans-serif; font-variation-settings: "wdth" 110; letter-spacing: .06em; text-transform: uppercase; }
+
+.tz-mix { max-width: 460px; margin-bottom: 1.25rem; }
+.tz-total { margin: 0 0 .5rem; color: var(--muted); font-weight: 800; }
+.tz-total span { margin-right: .25rem; color: var(--text); font-size: clamp(2.6rem, 9vw, 3.4rem); font-weight: 900; font-variation-settings: "wdth" 110; line-height: 1; letter-spacing: -.01em; }
+.tz-bar { display: flex; gap: 2px; height: 28px; }
+.tz-seg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 .4rem;
+  border-radius: 4px;
+  font-size: .85rem;
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+  transition: opacity .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tz-flower { background: #1F7A4D; color: #fff; }
+.tz-resin { background: #C27C0E; color: #15120D; }
+.tz-bar:has(.tz-seg:hover, .tz-seg:focus) .tz-seg:not(:hover):not(:focus) { opacity: .4; }
+.tz-seg:focus-visible { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+/* The tip: name and share, under the part (over the legend, which says the same) */
+.tz-seg::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 5;
+  padding: .4rem .6rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: .8rem;
+  white-space: nowrap;
+  box-shadow: var(--menu-shadow);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .15s ease, transform .15s ease;
+  pointer-events: none;
+}
+.tz-resin::after { left: auto; right: 0; }
+.tz-seg:hover::after, .tz-seg:focus::after { opacity: 1; transform: none; }
+.tz-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: .6rem 0 0; padding: 0; list-style: none; color: var(--text-soft); font-size: .9rem; }
+.tz-legend li { display: flex; align-items: center; gap: .4rem; }
+.tz-legend i { width: 12px; height: 12px; border-radius: 3px; }
+
+.tz-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.tz-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .8rem .4rem .6rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: .9rem;
+  font-weight: 800;
+}
+.tz-tags svg { width: 20px; height: 20px; color: var(--tz); }
+@media (prefers-reduced-motion: reduce) { .tz-seg, .tz-seg::after { transition: none; } }
+
+/* Four "why" tiles: icon, short title, one line */
+.tz-why { padding-bottom: 3.5rem; }
+.tz-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tz-feat { padding: 1.25rem 1.1rem 1.35rem; background: var(--surface); box-shadow: var(--gold-glow); }
+.tz-feat svg { width: 34px; height: 34px; color: var(--tz); }
+.tz-feat h3 { margin: .6rem 0 .3rem; font-size: 1rem; font-weight: 900; font-variation-settings: "wdth" 110; line-height: 1.15; text-transform: uppercase; }
+.tz-feat p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.45; }
+/* The strains: Collection cards that open each one's sheet */
+.tz-strains { padding-bottom: 4rem; }
+.tz-strains h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 5vw, 2.2rem); text-transform: uppercase; }
+.tz-strains .card { text-decoration: none; }
+@media (min-width: 1000px) { .tz-strains .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } } /* six strains: two even rows */
+.tz-strains .card-body { justify-items: start; gap: .4rem; }
+.tz-type {
+  padding: .1rem .5rem;
+  border-radius: 4px;
+  color: var(--white);
+  font-size: .72rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 80;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.tz-sativa { background: var(--t-green); }
+.tz-hybrid { background: #A8740F; }
+.tz-indica { background: var(--t-purple); }
+@media (min-width: 860px) {
+  .tz-what { grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; padding-bottom: 5rem; }
+  .tz-feats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .tz-why { padding-bottom: 5rem; }
+}
+@media (max-width: 639px) {
+  .tz-copy .btn { width: 100%; }
+}
+
+/* ======================================================================
+   Genetics: a black header with the DNA seal and the strain count,
+   a sticky search + family chips bar, then the strain tiles
+   ====================================================================== */
+/* The seal: alchemy rings turning both ways around the helix (genetics.js) */
+.gen-seal {
+  display: block;
+  width: min(88vw, 340px);
+  height: auto;
+  margin: 0 auto 1.25rem;
+  overflow: visible;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .6));
+}
+.gen-seal .seal-outer, .gen-seal .seal-orbit { transform-box: view-box; transform-origin: 200px 200px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gen-seal .seal-outer { animation: seal-spin 160s linear infinite; }
+  .gen-seal .seal-orbit { animation: seal-spin 90s linear infinite reverse; }
+}
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+/* Genetics header: the site's own black with a gold glow, not Terp Tunnel's
+   brown. The gold seal, line and title stay, like the rest of the site. */
+.edu-gen .tz-hero {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 45%, rgba(231, 177, 94, .2), transparent 70%),
+    linear-gradient(180deg, #161618, #0B0B0C);
+}
+.gen-stat { margin: .9rem 0 0; color: #D6C8AE; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; text-transform: uppercase; }
+.gen-stat b { color: var(--hero-text); font-size: 1.5em; font-weight: 900; }
+.gen-tools { display: flex; flex-direction: column; gap: .1rem; padding-top: .7rem; }
+.gen-tools .search { flex: none; min-height: 46px; }
+.gen-tools .chips { min-height: 0; }
+@media (min-width: 860px) {
+  .gen-tools { flex-direction: row; align-items: center; gap: 1rem; padding-top: 0; }
+  .gen-tools .search { flex: 0 1 320px; }
+}
+.gen-list { padding: 1.25rem 0 3rem; }
+.gen-count { margin: 0 0 .9rem; color: var(--muted); font-weight: 700; }
+.gen-count b { color: var(--text); }
+/* Strains come in letter groups (genetics.js). Wide screens: the groups melt
+   into one grid of tiles, no letter headings. */
+.gen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 44%), 1fr)); gap: 10px; }
+.gen-group, .gen-rows { display: contents; }
+.gen-rows { margin: 0; padding: 0; list-style: none; }
+.gen-letter { display: none; }
+.gen-item[hidden], .gen-group[hidden] { display: none; }
+.gen-tile {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: .6rem .85rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--tz);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--gold-glow);
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.15;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .gen-tile:hover { box-shadow: var(--gold-glow-strong); } }
+.gen-tile:focus-visible { outline: 2px solid var(--tz); outline-offset: 2px; }
+.gen-tile i { margin: 0 .05em; color: var(--tz); font-style: normal; font-weight: 900; }
+.gen-chev { display: none; }
+.gen-empty { margin: 1rem 0 0; color: var(--muted); font-weight: 700; }
+:root[data-theme="light"] .gen-tile { background: #FBF6EC; }
+.gen-rail { display: none; }
+
+/* Phones: a letter heading over a panel of rows, each with a gold arrow, and
+   the A-Z rail on the right edge (only while the list is on screen) */
+@media (max-width: 640px) {
+  .gen-grid { display: block; margin-right: 22px; }
+  .gen-group { display: block; margin-bottom: 1.1rem; scroll-margin-top: calc(var(--head-h, 72px) + var(--gen-bar-h, 120px) + 6px); }
+  .gen-letter {
+    display: block;
+    margin: 0 0 .4rem .2rem;
+    color: var(--gold-text);
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: .06em;
+  }
+  .gen-rows {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--gold-glow);
+    overflow: hidden;
+  }
+  :root[data-theme="light"] .gen-rows { background: #FBF6EC; }
+  .gen-item + .gen-item .gen-tile { border-top: 1px solid var(--line); }
+  .gen-tile {
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 52px;
+    padding: .7rem .9rem .7rem 1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :root[data-theme="light"] .gen-tile { background: none; }
+  .gen-tile:active { background: var(--surface-3); }
+  .gen-chev { display: block; flex: none; width: 16px; height: 16px; color: var(--tz); }
+
+  .gen-rail {
+    position: fixed;
+    top: calc(var(--head-h, 72px) + var(--gen-bar-h, 120px) + 8px);
+    bottom: 12px;
+    right: 2px;
+    z-index: 800;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    touch-action: none;
+  }
+  .gen-rail.is-on { opacity: 1; pointer-events: auto; }
+  .gen-rail button {
+    flex: 0 1 22px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--gold-text);
+    font: inherit;
+    font-size: .7rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gen-rail button:disabled { opacity: .25; }
+  .gen-rail button.is-at { color: var(--text); }
+  .gen-rail.is-touch { background: var(--surface-2); border-radius: 12px; }
+}
+
+/* Strain card (the product sheet's look): the strain's photo, or the Reserved
+   stamp on a gold fade with "Images coming soon", then its name and write-up */
+.gen-card { --tz: var(--gold-text); width: min(440px, 100% - 32px); }
+.gen-card .sheet-info { padding: 1.3rem 1.4rem 1.6rem; }
+.gen-card .sheet-info > .sheet-label:first-child { margin: 0 0 .3rem; color: var(--gold-text); }
+.gen-card h2 { font-size: clamp(1.6rem, 6vw, 2.1rem); overflow-wrap: anywhere; }
+.gen-card h2 i { color: var(--tz); font-style: normal; }
+.gen-card-art { --cat: #A8740F; position: relative; overflow: hidden; }
+.gen-card-art.has-photo img { width: 100%; height: 100%; object-fit: cover; }
+.gen-card-art.art-soon .art-stamp { width: 36%; }
+.gen-parents button {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.gen-parents li:has(button) { border-color: var(--tz); }
+.gen-parents .gen-chev { display: block; width: 12px; height: 12px; color: var(--tz); }
+.gen-info { margin: .75rem 0 0; color: var(--text-soft); line-height: 1.5; }
+.gen-soon { margin: 1.1rem 0 0; color: var(--muted); font-size: .85rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 640px) { .gen-card { width: 100%; } }
+
+.gen-jar { padding-bottom: 4rem; }
+/* Home page copy: sits in the Find a Store section, gold arrow like genetics */
+.home-jar { --tz: var(--gold); margin-top: 2.25rem; padding-bottom: 0; }
+:root[data-theme="light"] .home-jar { --tz: #8A5A0E; }
+.gen-jar h2 { margin-bottom: 1rem; font-size: clamp(1.5rem, 5vw, 2.2rem); text-transform: uppercase; }
+/* The heading opens the Collection; the gold arrow says it can be tapped */
+.gen-head-link svg { display: inline-block; width: .8em; height: .8em; margin-left: .15em; vertical-align: -.02em; color: var(--tz); transition: transform .15s; }
+.gen-head-link:hover svg { transform: translateX(3px); }
+.gen-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.gen-dots { display: none; }
+/* Phones: one photo at a time, full width, swipe for the next. It snaps to
+   each photo; the dots under it show which one and jump on a tap. */
+@media (max-width: 640px) {
+  .gen-photos {
+    position: relative; /* photos measure their place from the strip (genetics.js) */
+    display: flex;
+    gap: 12px;
+    margin-inline: -16px;
+    padding: 4px 16px 18px; /* room for the glow, top and bottom */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .gen-photos::-webkit-scrollbar { display: none; }
+  .gen-photo { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+  .gen-dots { display: flex; justify-content: center; gap: 4px; margin-top: -4px; }
+  .gen-dots button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gen-dots button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line-2);
+    transition: width .2s, background .2s;
+  }
+  .gen-dots button[aria-current="true"]::before { width: 22px; background: var(--tz); }
+}
+.gen-photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: #0B0B0C; box-shadow: var(--gold-glow); }
+.gen-photo img { width: 100%; height: 100%; object-fit: cover; }
+.gen-photo-white { background: #fff; }
+.gen-photo-white img { object-fit: contain; padding: 4%; box-sizing: border-box; }
+/* No card behind the photo: the cut-out sits right on the page (home page) */
+.gen-photo-clear { background: none; box-shadow: none; border-radius: 0; }
+.gen-photo-clear img { object-fit: contain; }
+/* Home has three photos: three across, capped so the small cut-outs stay sharp */
+@media (min-width: 641px) { .home-jar .gen-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; } }
+.gen-photo figcaption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: .3rem .6rem;
+  border-radius: 999px;
+  background: rgba(11, 11, 12, .82);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+@media (min-width: 860px) {
+  .gen-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .gen-list { padding-bottom: 4rem; }
+}
+@media (max-width: 640px) {
+  /* The chip row stays full-bleed; the search box keeps the page gutter */
+  .gen-tools .search { margin-inline: 16px; }
+}
+/* Genetics photos open full size: each photo is a button */
+.gen-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.gen-zoom img { transition: transform .25s; }
+@media (hover: hover) { .gen-zoom:hover img { transform: scale(1.03); } }
+.gen-zoom:focus-visible { outline: 3px solid var(--tz); outline-offset: -3px; border-radius: var(--radius); }
+.gen-photo figcaption { pointer-events: none; }
+
+/* Photo viewer: the photo as big as the screen allows, dark around it in both themes */
+body:has(.gen-viewer[open]) { overflow: hidden; }
+.gen-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overscroll-behavior: contain;
+}
+.gen-viewer::backdrop { background: rgba(8, 8, 9, .92); backdrop-filter: blur(6px); }
+.gen-viewer[open] { display: grid; place-items: center; }
+.gen-viewer-fig { display: grid; justify-items: center; gap: .75rem; margin: 0; padding: 64px 16px 24px; }
+.gen-viewer-fig img {
+  max-width: min(100%, 1000px);
+  max-height: calc(100dvh - 140px);
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .7);
+}
+.gen-viewer-fig figcaption { color: #D6D6DA; font-size: .9rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.gen-viewer .sheet-close { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; background: rgba(255, 255, 255, .14); }
+.gen-viewer-nav {
+  position: fixed;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  cursor: pointer;
+}
+.gen-viewer-nav:hover, .gen-viewer .sheet-close:hover { background: rgba(255, 255, 255, .26); }
+.gen-viewer-nav svg { width: 24px; height: 24px; }
+.gen-viewer-prev { left: 12px; }
+.gen-viewer-next { right: 12px; }
+/* Phones: arrows drop to the bottom corners so they don't cover the photo */
+@media (max-width: 640px) {
+  .gen-viewer-nav { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); margin-top: 0; }
+  .gen-viewer-fig { padding-bottom: 80px; }
+  .gen-viewer-fig img { max-height: calc(100dvh - 190px); }
+}

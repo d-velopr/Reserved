@@ -1,11 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>This Page Is Not Available.</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Reserved | Reserved Way Or No Way</title>
+  <meta name="description" content="Reserved: cultivated by palm trees. See the collection and find a shop near you in Southern California." />
+  <meta name="theme-color" content="#F5EEDF" />
+  <!-- Light mode lasts for this tab only (sessionStorage); every visit opens dark.
+       Set before the page draws, so changing pages never flashes dark. The
+       switch itself is in site.js. -->
+  <script>(function(){var d;try{d=sessionStorage.getItem("reservedTheme")==="dark"}catch(e){}if(!d)document.documentElement.setAttribute("data-theme","light")})()</script>
+
+  <!-- Google tag (gtag.js), G-2X555LCLRX. Analytics stays off until the visitor
+       clicks "Yes, enter" on the 21+ gate, which also agrees to analytics.
+       site.js turns it on and loads the tag after that click (or right away for
+       a visitor who already agreed). Ads storage is never turned on. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/gen/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/gen/favicon-180.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reserved | Reserved Way Or No Way" />
+  <meta property="og:description" content="Reserved: cultivated by palm trees. See the collection and find a shop near you in Southern California." />
+  <meta property="og:url" content="https://d-velopr.github.io/Reserved/" />
+  <meta property="og:image" content="https://d-velopr.github.io/Reserved/assets/img/gen/og-preview.jpg?v=6" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Reserved store locator: map of all 10 Southern California shops" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=220" />
 </head>
 <body>
-<p>This Page Is Not Available. </p>
+
+  <!-- Entry gate, two steps. Step 1: 21+ and analytics consent. Step 2: email and
+       ZIP code, required to enter, saved to the sign-up Sheet. Each step is
+       remembered per browser, so a returning visitor skips what they've done. -->
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+    <div class="gate-card stitched">
+      <img src="assets/img/gen/crest.webp" alt="" width="150" height="132" />
+      <div id="gate-age">
+        <h2 id="gate-title">Are you 21 or older?</h2>
+        <div class="gate-actions">
+          <button class="btn btn-red" id="gate-yes" type="button">Yes, enter</button>
+          <a class="btn btn-ghost" href="https://www.google.com">No</a>
+        </div>
+        <p class="gate-note">By entering, you confirm you're 21+ and agree to analytics cookies and our <a href="terms.html">Terms</a>. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+      <form id="gate-join" class="gate-join" novalidate hidden>
+        <h2 id="gate-join-title">Join the list to enter.</h2>
+        <p class="gate-sub">Drops and restocks near you, straight to your inbox.</p>
+        <label class="sr-only" for="gate-email">Email address</label>
+        <input id="gate-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required />
+        <label class="sr-only" for="gate-zip">ZIP code</label>
+        <input id="gate-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP code" maxlength="5" pattern="\d{5}" required />
+        <!-- Honeypot: real people never see or fill this. -->
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn-red" type="submit">Enter</button>
+        <p class="form-msg" id="gate-msg" role="status" aria-live="polite"></p>
+        <p class="gate-note">We'll email you about new drops and stores. Unsubscribe anytime. <a href="privacy.html">Privacy Policy</a></p>
+      </form>
+    </div>
+  </div>
+
+  <header class="top">
+    <a href="index.html" class="brand" aria-label="Reserved home">
+      <img src="assets/img/gen/wordmark.webp" alt="Reserved" width="180" height="70" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="collection.html">Collection</a>
+      <!-- Learn: opens What is a Tiger Ztripez? / Terp Tunnel? / Genetics / The Reserved List (site.js) -->
+      <div class="nav-group">
+        <button type="button" class="nav-sub-btn" aria-expanded="false" aria-controls="learn-menu">Learn <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-sub" id="learn-menu">
+          <a href="tiger-ztripez.html">What is a Tiger Ztripez?</a>
+          <a href="terp-tunnel.html">What is a Terp Tunnel?</a>
+          <a href="genetics.html">Genetics</a>
+          <a href="the-list.html">The Reserved List</a>
+        </div>
+      </div>
+      <a href="store-locator.html">Store Locator</a>
+      <a href="carry-us.html">Carry Us</a>
+      <a href="contact.html">Contact</a>
+      <!-- Phones only: light/dark switch (a round button in the header on wider screens) -->
+      <button class="nav-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="theme-switch" aria-hidden="true"><span class="theme-knob"><svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="ts-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span></span></button>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <a class="ig-btn" href="https://www.instagram.com/reservedwayornoway/" target="_blank" rel="noopener" aria-label="Reserved on Instagram (@reservedwayornoway)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Reserved">
+      <!-- Visitors who allow motion first see the wall without the tagline
+           (hero-clean); the intro video then spray-paints it on. Everyone else
+           gets the full photo. -->
+      <picture>
+        <source media="(prefers-reduced-motion: no-preference)" srcset="assets/img/gen/hero-clean.webp" />
+        <img class="hero-img" src="assets/img/gen/hero.webp" alt="The Reserved logo painted on a graffiti wall at a Southern California beach" width="1206" height="799" fetchpriority="high" />
+      </picture>
+      <!-- 1) intro: tagline sprayed on (plays once)  2) loop: palms sway, waves roll.
+           home.js loads them after the page and fades them in over the photo. -->
+      <video class="hero-img hero-video hero-intro" data-mp4="assets/video/hero-intro.mp4?v=2" data-webm="assets/video/hero-intro.webm?v=2" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <video class="hero-img hero-video hero-loop" data-mp4="assets/video/hero.mp4?v=3" data-webm="assets/video/hero.webm?v=3" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <h1 class="sr-only">Reserved Way Or No Way.</h1> <!-- hidden on screen; still the page title for search engines and screen readers -->
+    </section>
+    <div class="thread" aria-hidden="true"></div>
+    <!-- Skinny text strip that scrolls sideways (pure CSS). Two identical lists
+         slide together by their own width, so it loops with no jump. Two short
+         lists instead of one long one: browsers can draw each in one piece, which
+         avoids stray color lines when zoomed in. Decoration only. -->
+    <div class="ticker" aria-hidden="true">
+      <ul class="ticker-track"><li>Vapes</li><li>Flower</li><li>Concentrates</li><li>Pre-Rolls</li><li>Handrolls</li><li>Vapes</li><li>Flower</li><li>Concentrates</li><li>Pre-Rolls</li><li>Handrolls</li><li>Vapes</li><li>Flower</li><li>Concentrates</li><li>Pre-Rolls</li><li>Handrolls</li></ul>
+      <ul class="ticker-track"><li>Vapes</li><li>Flower</li><li>Concentrates</li><li>Pre-Rolls</li><li>Handrolls</li><li>Vapes</li><li>Flower</li><li>Concentrates</li><li>Pre-Rolls</li><li>Handrolls</li><li>Vapes</li><li>Flower</li><li>Concentrates</li><li>Pre-Rolls</li><li>Handrolls</li></ul>
+    </div>
+
+    <section class="home-cats" aria-labelledby="cats-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="cats-title">The Collection</h2>
+          <a class="see-all" href="collection.html">See all
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <ul class="tiles" id="cat-tiles"></ul>
+      </div>
+    </section>
+
+    <section class="coming" aria-labelledby="find-title">
+      <div class="wrap">
+        <!-- Mini store locator: every path leads to store-locator.html -->
+        <div class="coming-card find-card">
+          <div class="sec-head">
+            <h2 id="find-title"><a class="find-link" href="store-locator.html">Find a Store</a></h2>
+            <a class="see-all find-map" href="store-locator.html">View map
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <form class="tools" action="store-locator.html" method="get">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span class="sr-only">Search by city, store name, or ZIP code</span>
+              <input name="q" type="search" placeholder="City, store, or ZIP code" autocomplete="off" />
+            </label>
+            <button class="btn btn-red" type="submit">Search</button>
+          </form>
+          <!-- Filled by home.js from RESERVED_STORES in stores.js. Hidden on
+               phones, where the search bar is enough. -->
+          <ul class="city-chips" id="store-cities"></ul>
+        </div>
+
+        <!-- Explore (links to the Collection): same block as on genetics.html (photo viewer
+             and phone swipe come from genetics.js) -->
+        <div class="gen-jar home-jar">
+          <h2 id="jar-title"><a class="find-link gen-head-link" href="collection.html">Explore<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+          <!-- Tap a photo to see it full size (the viewer is at the end of the page).
+               Phones: one photo at a time, swipe for the next; the dots show where
+               you are (genetics.js). -->
+          <div class="gen-photos" id="gen-photos">
+            <figure class="gen-photo gen-photo-clear">
+              <button type="button" class="gen-zoom" aria-label="Enlarge photo"><img src="assets/img/marketing/home-flower.webp?v=2" alt="Sixteen Reserved flower jars, from Candy Paint OG to Peach Bellini" width="731" height="969" loading="lazy" /></button>
+            </figure>
+            <figure class="gen-photo gen-photo-clear">
+              <button type="button" class="gen-zoom" aria-label="Enlarge photo"><img src="assets/img/marketing/home-vapes.webp?v=2" alt="Ten Reserved Live Resin Vapes with their boxes" width="883" height="875" loading="lazy" /></button>
+            </figure>
+            <figure class="gen-photo gen-photo-clear">
+              <button type="button" class="gen-zoom" aria-label="Enlarge photo"><img src="assets/img/marketing/home-minis.webp?v=2" alt="Six jars of Reserved Minis pre-rolls: Gelato 33, Sour Diesel, Biscotti, Bubblegum Gelato, Zkittlez and Tahoe OG" width="1059" height="1012" loading="lazy" /></button>
+            </figure>
+          </div>
+          <div class="gen-dots" id="gen-dots" role="group" aria-label="Photos"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subscribe" id="subscribe" aria-labelledby="sub-title">
+      <div class="wrap sub-inner">
+        <img class="crest" src="assets/img/gen/crest.webp" alt="Reserved crest with two lions, wings and a crown" width="640" height="563" loading="lazy" />
+        <div class="sub-body">
+          <h2 id="sub-title">Stay Up To Date.</h2>
+          <p>New stores and restocks, straight to your inbox.</p>
+          <form id="sub-form" class="sub-form" novalidate>
+            <label class="sr-only" for="email">Email address</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required />
+            <!-- Honeypot: real people never see or fill this. -->
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn-red" type="submit">Subscribe</button>
+          </form>
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden for now; remove "hidden" to bring Find a Store back. -->
+    <section class="home-cta" hidden>
+      <div class="wrap">
+        <a class="btn btn-red" href="store-locator.html">Find a Store</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot foot-gold">
+    <div class="wrap foot-inner">
+      <img src="assets/img/gen/wordmark.webp" alt="Reserved" width="140" height="54" loading="lazy" />
+      <p class="lic">License #CCL20-0002517</p>
+      <a class="ig-link" href="https://www.instagram.com/reservedwayornoway/" target="_blank" rel="noopener" aria-label="Follow Reserved on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>
+        @reservedwayornoway
+      </a>
+      <p class="fine">For adults 21+. Cultivated by palm trees.</p>
+      <ul class="foot-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </footer>
+
+
+  <!-- Photo viewer: the tapped photo full size. Arrows / swipe for the next
+       one; tap outside, the X or Escape to close (genetics.js). -->
+  <dialog class="gen-viewer" id="gen-viewer" aria-label="Photo">
+    <button type="button" class="sheet-close" id="gen-viewer-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="gen-viewer-fig">
+      <img id="gen-viewer-img" src="" alt="" />
+      <figcaption id="gen-viewer-cap"></figcaption>
+    </figure>
+    <button type="button" class="gen-viewer-nav gen-viewer-prev" id="gen-viewer-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="gen-viewer-nav gen-viewer-next" id="gen-viewer-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </dialog>
+
+  <script src="assets/js/stores.js?v=36"></script>
+  <script src="assets/js/products.js?v=27"></script>
+  <script src="assets/js/site.js?v=33"></script>
+  <script src="assets/js/home.js?v=19"></script>
+  <script src="assets/js/genetics.js?v=14"></script>
 </body>
 </html>
-

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Reserved | FAQ</title>
+  <meta name="description" content="Answers about Reserved: where to buy, online orders, lab testing, the email list and more." />
+  <meta name="theme-color" content="#F5EEDF" />
+  <!-- Light mode lasts for this tab only (sessionStorage); every visit opens dark.
+       Set before the page draws, so changing pages never flashes dark. The
+       switch itself is in site.js. -->
+  <script>(function(){var d;try{d=sessionStorage.getItem("reservedTheme")==="dark"}catch(e){}if(!d)document.documentElement.setAttribute("data-theme","light")})()</script>
+
+  <!-- The 21+ entry gate lives on the Home page. A visitor who hasn't passed it
+       yet goes there first (index.html?next=this page) and comes back after.
+       Runs before anything draws, so the page never flashes. -->
+  <script>
+    (function () {
+      var ok;
+      try {
+        ok = ["reserved21", "reservedAnalytics", "reservedJoined"].every(function (k) {
+          return localStorage.getItem(k) === "yes";
+        });
+      } catch (e) {
+        ok = true; // storage blocked: the gate can't be remembered, so don't loop
+      }
+      if (!ok) location.replace("index.html?next=" + encodeURIComponent(
+        location.pathname.split("/").pop() + location.search + location.hash));
+    })();
+  </script>
+
+  <!-- Google tag (gtag.js), G-2X555LCLRX. Analytics stays off until the visitor
+       clicks "Yes, enter" on the 21+ gate (Home page), which also agrees to analytics.
+       site.js turns it on and loads the tag after that click (or right away for
+       a visitor who already agreed). Ads storage is never turned on. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/gen/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/gen/favicon-180.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reserved | FAQ" />
+  <meta property="og:description" content="Answers about Reserved: where to buy, online orders, lab testing, the email list and more." />
+  <meta property="og:url" content="https://reservedwayornoway.com/faq.html" />
+  <meta property="og:image" content="https://reservedwayornoway.com/assets/img/gen/og-preview.jpg?v=6" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=220" />
+</head>
+<body>
+
+  <header class="top">
+    <a href="index.html" class="brand" aria-label="Reserved home">
+      <img src="assets/img/gen/wordmark.webp" alt="Reserved" width="180" height="70" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="collection.html">Collection</a>
+      <!-- Learn: opens What is a Tiger Ztripez? / Terp Tunnel? / Genetics / The Reserved List (site.js) -->
+      <div class="nav-group">
+        <button type="button" class="nav-sub-btn" aria-expanded="false" aria-controls="learn-menu">Learn <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-sub" id="learn-menu">
+          <a href="tiger-ztripez.html">What is a Tiger Ztripez?</a>
+          <a href="terp-tunnel.html">What is a Terp Tunnel?</a>
+          <a href="genetics.html">Genetics</a>
+          <a href="the-list.html">The Reserved List</a>
+        </div>
+      </div>
+      <a href="store-locator.html">Store Locator</a>
+      <a href="carry-us.html">Carry Us</a>
+      <a href="contact.html">Contact</a>
+      <!-- Phones only: light/dark switch (a round button in the header on wider screens) -->
+      <button class="nav-theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="theme-switch" aria-hidden="true"><span class="theme-knob"><svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="ts-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span></span></button>
+    </nav>
+    <button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <a class="ig-btn" href="https://www.instagram.com/reservedwayornoway/" target="_blank" rel="noopener" aria-label="Reserved on Instagram (@reservedwayornoway)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>FAQ</h1>
+        <p class="page-sub">Quick answers about Reserved.</p>
+      </div>
+    </section>
+
+    <div class="prose">
+      <div class="faq">
+        <details>
+          <summary>Where can I buy Reserved?</summary>
+          <div><p>At licensed shops across Southern California. Open the <a href="store-locator.html">Store Locator</a> and search by city, shop name or ZIP code, or tap "Near me". Stock changes, so call the shop before you head over.</p></div>
+        </details>
+        <details>
+          <summary>Can I order online or get delivery?</summary>
+          <div><p>Not from this site. We don't sell or ship anything here. Some of our shops take online orders or deliver through their own websites, so check with the shop.</p></div>
+        </details>
+        <details>
+          <summary>What do you make?</summary>
+          <div><p>Flower (listed by strain), pre-rolls, concentrates and vapes. See everything in <a href="collection.html">the Collection</a>.</p></div>
+        </details>
+        <details>
+          <summary>What is a Tiger Ztripez?</summary>
+          <div><p>Our infused pre-roll: 1.5g of flower and 0.5g of live resin concentrate in three stripes. <a href="tiger-ztripez.html">More on Tiger Ztripez</a></p></div>
+        </details>
+        <details>
+          <summary>What is a Terp Tunnel?</summary>
+          <div><p>Our hand-rolled joint: 2g of indoor nug flower rolled around a core of live resin badder (0.3g), with a glass tip. <a href="terp-tunnel.html">More on Terp Tunnel</a></p></div>
+        </details>
+        <details>
+          <summary>Is it lab tested?</summary>
+          <div><p>Yes. California law requires every batch of legal cannabis to pass testing at a state-licensed lab before it can be sold. Potency is printed on the package.</p></div>
+        </details>
+        <details>
+          <summary>How do I unsubscribe?</summary>
+          <div><p>Use the unsubscribe link at the bottom of any email from us, or <a href="contact.html">send us a message</a> and we'll take you off the list.</p></div>
+        </details>
+        <details>
+          <summary>When are the new shops opening?</summary>
+          <div><p>Upcoming shops are listed under Coming Soon on the <a href="index.html">Home page</a>. You're already on the list, so you'll hear when they open.</p></div>
+        </details>
+        <details>
+          <summary>How should I store my products?</summary>
+          <div><p>Sealed, somewhere cool and dark, and out of reach of kids and pets.</p></div>
+        </details>
+        <details>
+          <summary>I run a dispensary. How do I carry Reserved?</summary>
+          <div><p><a href="carry-us.html">Apply on our Carry Us page.</a></p></div>
+        </details>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="foot">
+    <div class="thread" aria-hidden="true"></div>
+    <div class="wrap foot-inner">
+      <img src="assets/img/gen/wordmark.webp" alt="Reserved" width="140" height="54" loading="lazy" />
+      <p class="lic">License #CCL20-0002517</p>
+      <a class="ig-link" href="https://www.instagram.com/reservedwayornoway/" target="_blank" rel="noopener" aria-label="Follow Reserved on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>
+        @reservedwayornoway
+      </a>
+      <p class="fine">For adults 21+. Cultivated by palm trees.</p>
+      <ul class="foot-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html" aria-current="page">FAQ</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js?v=33"></script>
+</body>
+</html>

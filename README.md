@@ -1,7 +1,7 @@
 # Reserved
 
 Static site for Reserved LLC (reservedwayornoway.com). No build step: open the HTML files or serve the folder.
-
+.
 | Page | File | Script |
 |------|------|--------|
 | Home | `index.html` | `assets/js/home.js` |
